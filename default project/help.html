@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Помощь</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<header>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    <div class="menu" id="menu">
+        <a href="index.html">Главная</a>
+        <a href="sale.html">SALE</a>
+        <a href="#">Promocodes</a>
+        <a href="about.html">О нас</a>
+        <a href="help.html">Помощь</a>
+    </div>
+ 
+    <div class="logo">
+        <h1>PlayerShop</h1>
+    </div>
+ 
+    <div class="cart-icon" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-count" class="cart-count">0</span>
+    </div>
+</header>
+ 
+<div class="help">
+    <h2>Помощь</h2>
+    <p>Добро пожаловать в раздел помощи нашего приложения! Здесь вы найдете информацию о том, как использовать наше приложение и получить наилучший опыт покупок.</p>
+ 
+    <h3>Что вы можете делать через наше приложение:</h3>
+    <ul>
+        <li><strong>Просмотр продуктов:</strong> Исследуйте наш ассортимент игровых приставок и аксессуаров.</li>
+        <li><strong>Добавление в корзину:</strong> Легко добавляйте товары в корзину для дальнейшей покупки.</li>
+        <li><strong>Скидки и акции:</strong> Следите за нашими специальными предложениями и акциями.</li>
+        <li><strong>Оформление заказа:</strong> Удобное оформление заказа с простыми шагами.</li>
+    </ul>
+ 
+    <h3>Краткий гайд по использованию:</h3>
+    <ol>
+        <li>Откройте приложение и просмотрите доступные продукты.</li>
+        <li>Нажмите на товар, чтобы узнать больше о нем.</li>
+        <li>Добавьте товар в корзину, нажав на иконку корзины.</li>
+        <li>Перейдите в корзину, чтобы просмотреть свои покупки.</li>
+        <li>Следуйте инструкциям для оформления заказа.</li>
+    </ol>
+</div>
+ 
+<script>
+    function toggleMenu() {
+        const menu = document.getElementById('menu');
+        menu.classList.toggle('show');
+    }
+ 
+    function toggleCart() {
+        window.location.href = 'cart.html';
+    }
+</script>
+ 
+</body>
+</html>

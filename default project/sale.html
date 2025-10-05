@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<header>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    <div class="menu" id="menu">
+        <a href="index.html">Главная</a>
+        <a href="#">Promocodes</a>
+        <a href="#">About us</a>
+        <a href="#">Help</a>
+    </div>
+ 
+    <div class="logo">
+        <h1>PlayerShop</h1>
+    </div>
+ 
+    <div class="cart-icon" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-count" class="cart-count">0</span>
+    </div>
+</header>
+ 
+<div class="products">
+    <div class="product" data-id="1" onclick="addToCart(this)">
+        <img src="controller.jpg" alt="Controller">
+        <div class="price">
+            <span class="sale">SALE</span>
+            80$ <span class="original-price">100$</span>
+        </div>
+    </div>
+</div>
+ 
+<script>
+    function addToCart(product) {
+        const productId = product.getAttribute('data-id');
+        // Логика добавления в корзину
+    }
+ 
+    function toggleMenu() {
+        const menu = document.getElementById('menu');
+        menu.classList.toggle('show');
+    }
+ 
+    function toggleCart() {
+        window.location.href = 'cart.html';
+    }
+</script>
+ 
+</body>
+</html>

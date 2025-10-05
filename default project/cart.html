@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        body {
+            background: #616161;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+ 
+        .cart-container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #404040;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+ 
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            color: #333;
+            border-radius: 10px;
+            margin: 10px 0;
+            padding: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+ 
+        .cart-item img {
+            width: 60px;
+            height: auto;
+            border-radius: 8px;
+            margin-right: 10px;
+        }
+ 
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+        }
+ 
+        .delete-button {
+            background: transparent;
+            border: none;
+            color: red;
+            cursor: pointer;
+            font-size: 18px;
+        }
+ 
+        #total-price {
+            font-size: 24px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+ 
+        .icon {
+            margin-right: 5px;
+            color: #ffcc00;
+        }
+ 
+        /* Модальное окно */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgb(0,0,0); 
+            background-color: rgba(0,0,0,0.9); 
+            padding-top: 60px;
+        }
+ 
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+        }
+ 
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+ 
+        /* Форма для покупки */
+        .purchase-form {
+            display: none;
+            background: #fff;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+ 
+        .purchase-message {
+            display: none;
+            font-size: 20px;
+            margin-top: 20px;
+            color: #4CAF50; /* Зеленый цвет */
+        }
+    </style>
+</head>
+<body>
+ 
+<div class="cart-container">
+    <div class="home-icon" onclick="toggleHome()">
+        <i class="fa-notdog fa-solid fa-house"></i>
+    </div>
+    <h1>Ваша корзина</h1>
+    <div id="cart-items"></div>
+    <div id="total-price"></div>
+    <button id="buy-button" onclick="togglePurchaseForm()">Купить</button>
+ 
+    <div class="purchase-form" id="purchase-form">
+        <h2>Введите реквизиты карты</h2>
+        <input type="text" id="card-number" placeholder="Номер карты" required>
+        <input type="text" id="card-name" placeholder="Имя на карте" required>
+        <input type="text" id="card-expiry" placeholder="Срок действия (MM/YY)" required>
+        <input type="text" id="card-cvc" placeholder="CVC" required>
+        <button onclick="confirmPurchase()">Купить</button>
+    </div>
+    <div class="purchase-message" id="purchase-message">Поздравляем! Товар успешно приобретен!</div>
+</div>
+ 
+<!-- Модальное окно -->
+<div id="myModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="img01" src="" alt="Увеличенное изображение">
+</div>
+ 
+<script>
+    const cartItems = JSON.parse(localStorage.getItem('cartItems')) || {};
+    const cartContainer = document.getElementById('cart-items');
+    const totalPriceContainer = document.getElementById('total-price');
+ 
+    const products = {
+        '1': { name: 'Controller', price: 100, img: 'controller.jpg' },
+        '2': { name: 'PS5', price: 1000, img: 'ps5.jpg' },
+        '3': { name: 'PS VR 2', price: 2000, img: 'psvr2.jpg' }
+    };
+ 
+    let totalPrice = 0;
+ 
+    function renderCart() {
+        cartContainer.innerHTML = ''; // Очистка корзины перед рендерингом
+        totalPrice = 0;
+ 
+        for (const id in cartItems) {
+            const quantity = cartItems[id];
+            const product = products[id];
+            if (product) {
+                const itemTotal = product.price * quantity;
+                totalPrice += itemTotal;
+ 
+                cartContainer.innerHTML += `
+                    <div class="cart-item" onclick="openModal('${product.img}')">
+                        <img src="${product.img}" alt="${product.name}">
+                        <div>${product.name} - ${quantity} x <span class="icon">$</span>${product.price} = <span class="icon">$</span>${itemTotal}</div>
+                        <button class="delete-button" onclick="removeFromCart('${id}'); event.stopPropagation();">✖</button>
+                    </div>
+                `;
+            }
+        }
+ 
+        totalPriceContainer.innerText = `Общая сумма: ${totalPrice}$`;
+    }
+ 
+    function openModal(imageSrc) {
+        const modal = document.getElementById("myModal");
+        const modalImg = document.getElementById("img01");
+        modal.style.display = "block";
+        
+        // Устанавливаем src только если есть значение
+        modalImg.src = imageSrc ? imageSrc : ''; // Если imageSrc пустой, устанавливаем пустую строку
+    }
+ 
+    function closeModal() {
+        const modal = document.getElementById("myModal");
+        modal.style.display = "none";
+    }
+ 
+    function togglePurchaseForm() {
+        const form = document.getElementById('purchase-form');
+        form.style.display = form.style.display === 'none' || form.style.display === '' ? 'block' : 'none';
+        document.getElementById('purchase-message').style.display = 'none'; // Скрываем сообщение
+    }
+ 
+    function confirmPurchase() {
+        const cardNumber = document.getElementById('card-number').value;
+        const cardName = document.getElementById('card-name').value;
+        const cardExpiry = document.getElementById('card-expiry').value;
+        const cardCVC = document.getElementById('card-cvc').value;
+ 
+        // Здесь можно добавить валидацию реквизитов карты
+ 
+        // Показываем сообщение об успешной покупке
+        document.getElementById('purchase-message').style.display = 'block';
+        document.getElementById('purchase-form').style.display = 'none'; // Скрываем форму
+    }
+ 
+    function removeFromCart(productId) {
+        delete cartItems[productId]; // Удаляем товар из объекта
+        localStorage.setItem('cartItems', JSON.stringify(cartItems)); // Обновляем localStorage
+        renderCart(); // Перерисовываем корзину
+    }
+ 
+    renderCart(); // Инициализируем рендеринг корзины
+</script>
+ 
+</body>
+</html>

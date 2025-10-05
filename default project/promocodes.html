@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Помощь</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<header>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    <div class="menu" id="menu">
+        <a href="index.html">Главная</a>
+        <a href="sale.html">SALE</a>
+        <a href="Promocodes.html">Promocodes</a>
+        <a href="about.html">О нас</a>
+        <a href="help.html">Помощь</a>
+    </div>
+ 
+    <div class="logo">
+        <h1>PlayerShop</h1>
+    </div>
+ 
+    <div class="cart-icon" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-count" class="cart-count">0</span>
+    </div>
+</header>
+   <input type="text" id="card-cvc" placeholder="Promocodes" required>
+        <button onclick="confirmPurchase()">Купить</button>
+   
+    <div class="purchase-message" id="purchase-message">Поздравляем! Товар успешно приобретен!</div>

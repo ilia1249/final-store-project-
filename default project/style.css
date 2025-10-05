@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+ @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #616161;
+}
+.help{background: #504f4f;
+    color: #ffffff;
+    padding: 10px 20px;
+    text-align: left;
+    font-size: 18px;
+    box-shadow: 0 2px 4px rgba(71, 71, 71, 0.5);
+    position: relative;}
+.home-icon{text-align: left;}
+.about{
+color: #fff;
+text-align: center;
+font-family: 'VT323', cursive;}
+
+header {
+    background: #504f4f;
+    color: #fff;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 18px;
+    box-shadow: 0 2px 4px rgba(71, 71, 71, 0.5);
+    position: relative;
+}
+ 
+.menu-icon {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    top: 10px;
+    font-size: 24px;
+    cursor: pointer;
+}
+ 
+.cart-icon {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #fff; /* Цвет иконки корзинки */
+}
+ 
+.cart-count {
+    background: lightcoral; /* Светлее цвет для корзинки */
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 14px;
+}
+ 
+.menu {
+    background: #404040;
+    position: absolute;
+    top: 50px;
+    left: 0;
+    width: 100%;
+    text-align: left;
+    opacity: 0; /* Начальная прозрачность */
+    visibility: hidden; /* Скрыто по умолчанию */
+    transition: opacity 0.3s ease, visibility 0.3s ease; /* Плавный переход */
+    transform: translateY(-10px); /* Сдвиг вверх по умолчанию */
+}
+ 
+.menu.show {
+    opacity: 1; /* Полная непрозрачность */
+    visibility: visible; /* Доступно при добавлении класса show */
+    transform: translateY(0); /* Возвращаем в исходное положение */
+}
+ 
+.menu a {
+    display: block;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+}
+ 
+.menu a:hover {
+    background: #505050;
+}
+ 
+.products {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+ 
+.product {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin: 10px 0;
+    padding: 10px;
+    width: 90%;
+    max-width: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer; /* Указатель, чтобы показать, что элемент кликабельный */
+}
+ 
+.product img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+ 
+.price {
+    font-size: 24px;
+    color: #333;
+    font-weight: bold;
+    background: #e1e1e1;
+    padding: 5px 10px;
+    border-radius: 5px;
+    position: relative; /* Для позиционирования таймера */
+    display: flex; /* Используем flex для выравнивания */
+    justify-content: space-between; /* Распределяем пространство между элементами */
+    align-items: center; /* Центрируем по вертикали */
+}
+ 
+.discount-timer {
+    font-size: 14px;
+    color: red; /* Цвет таймера */
+    margin-left: 10px; /* Отступ слева для таймера */
+}
+ 
+.social-icons {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+ 
+.social-icons a {
+    display: inline-block;
+    margin: 0 10px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(55, 55, 55, 0.3);
+}
+ 
+.social-icons img {
+    width: 32px;
+    height: auto;
+}
+ 
+footer {
+    background: #333; /* Темный цвет для футера */
+    color: white; /* Цвет текста футера */
+    text-align: center;
+    padding: 10px 0; /* Отступы */
+}
+ 
+.logo {
+    display: inline-block;
+    margin: 0 auto;
+    text-align: center;
+    color: #fff; /* Цвет текста логотипа */
+}
+ 
+.logo h1 {
+    font-family: 'VT323', cursive; /* Используем веб-шрифт */
+    font-size: 35px; /* Уменьшенный размер шрифта */
+    margin: 0; /* Убираем отступы */
+    color: #fff; /* Цвет текста */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Тень для текста */
+    line-height: 50px; /* Высота строки для центрирования */
+}
+ 
+.sale {
+    color: red; /* Цвет для текста SALE */
+    font-weight: bold;
+}
+ 
+.original-price {
+    text-decoration: line-through; /* Зачеркнутая цена */
+    color: gray; /* Цвет для оригинальной цены */
+}
+ 
+@media (max-width: 768px) {
+    header {
+        font-size: 16px;
+    }
+ 
+    .product {
+        width: 95%;
+    }
+ 
+    .price {
+        font-size: 20px;
+    }
+ 
+    .social-icons img {
+        width: 28px;
+    }
+}
+ 
+@media (max-width: 480px) {
+    header {
+        font-size: 14px;
+    }
+ 
+    .price {
+        font-size: 18px;
+    }
+ 
+    .contacts {
+        font-size: 16px;
+    }
+}

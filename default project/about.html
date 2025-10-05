@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<header>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    <div class="menu" id="menu">
+        <a href="index.html">Главная</a>
+        <a href="sale.html">SALE</a>
+        <a href="#">Promocodes</a>
+        <a href="about.html">О нас</a>
+        <a href="#">Help</a>
+    </div>
+ 
+    <div class="logo">
+        <h1>PlayerShop</h1>
+    </div>
+ 
+    <div class="cart-icon" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-count" class="cart-count">0</span>
+    </div>
+</header>
+ 
+<div class="about">
+    <h2>О нашем магазине</h2>
+    <p>Добро пожаловать в PlayerShop! Мы — ваш надежный партнер в мире игровых приставок и аксессуаров. Наша команда состоит из настоящих энтузиастов игр, которые стремятся предоставить вам только лучшие продукты по самым выгодным ценам.</p>
+    <p>Мы предлагаем широкий ассортимент игровых приставок, включая последние модели, а также разнообразные аксессуары и игры. Наша цель — помочь вам найти идеальное оборудование для вашего игрового опыта.</p>
+    <p>С нами вы можете быть уверены в высоком качестве продукции и отличном обслуживании. Мы всегда готовы помочь вам с выбором и ответить на все ваши вопросы. Спасибо, что выбрали PlayerShop!</p>
+</div>
+ 
+<script>
+    function toggleMenu() {
+        const menu = document.getElementById('menu');
+        menu.classList.toggle('show');
+    }
+ 
+    function toggleCart() {
+        window.location.href = 'cart.html';
+    }
+</script>
+ 
+</body>
+</html>

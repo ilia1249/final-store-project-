@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продукция</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+ 
+<header>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    <div class="menu" id="menu">
+        <a href="sale.html">SALE</a>
+        <a>Promocodes</a>
+        <a href="about.html">О нас</a>
+        <a href="help.html">Помощь</a>
+    </div>
+ 
+    <div class="logo">
+        <h1>PlayerShop</h1>
+    </div>
+ 
+    <div class="cart-icon" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-count" class="cart-count">0</span>
+    </div>
+     <div class="home-icon" onclick="toggleHome()">
+        <i class="fa-notdog fa-solid fa-house"></i>
+    </div>
+</header>
+ <div class="products">
+<div class="product" data-id="1" onclick="addToCart(this)">
+    <img src="controller.jpg" alt="Controller">
+    <div class="price">
+        <span class="sale">SALE</span>
+        <span class="discount-timer" id="timer-1"></span>
+        80$ <span class="original-price">100$</span>
+    </div>
+</div>
+<div class="product" data-id="2" onclick="addToCart(this)">
+    <img src="ps5.jpg" alt="PS5">
+    <div class="price">
+        1000$ <span class="original-price" style="display:none;">1200$</span>
+    </div>
+</div>
+<div class="product" data-id="3" onclick="addToCart(this)">
+    <img src="psvr2.jpg" alt="PS VR 2">
+    <div class="price">
+        <span class="sale">SALE</span>
+        <span class="discount-timer" id="timer-3"></span>
+        2000$ <span class="original-price">2200$</span>
+    </div>
+</div>
+ </div>
+<footer>
+    <div class="footer-container">
+        <div class="social-icons">
+            <a href="https://www.youtube.com/channel/UCFxxkOp8tBVxPXOdkXJVDWQ">
+                <img src="oio.png" alt="YouTube">
+            </a>
+            <a href="https://www.instagram.com/zakilia2012/">
+                <img src="sas.jpg" alt="Instagram">
+            </a>
+        </div>
+        <div class="contacts">Контакты: 0506363636</div>
+    </div>
+</footer>
+ 
+<script>
+    let cartCount = 0; // Общее количество товаров в корзине
+    let cartItems = {}; // Объект для отслеживания количества каждого товара
+ 
+    function toggleMenu() {
+        const menu = document.getElementById('menu');
+        menu.classList.toggle('show');
+    }
+ 
+    function addToCart(product) {
+        const productId = product.getAttribute('data-id');
+        cartCount++;
+ 
+        if (cartItems[productId]) {
+            cartItems[productId]++;
+        } else {
+            cartItems[productId] = 1; // Если товар добавляется впервые
+        }
+ 
+        document.getElementById('cart-count').innerText = cartCount;
+ 
+        // Сохраняем корзину в localStorage
+        localStorage.setItem('cartItems', JSON.stringify(cartItems));
+    }
+ 
+    function toggleCart() {
+        // Перенаправление на страницу корзины
+        window.location.href = 'cart.html';
+    }
+ 
+    function startDiscountTimer(product) {
+        let discountTime = 30; // 60 секунд
+        const priceElement = product.querySelector('.price');
+        const originalPrice = priceElement.querySelector('.original-price');
+        const salePrice = priceElement.querySelector('.sale');
+        const timerDisplay = priceElement.querySelector('.discount-timer');
+ 
+        const timer = setInterval(() => {
+            discountTime--;
+            const minutes = Math.floor(discountTime / 60);
+            const seconds = discountTime % 60;
+            timerDisplay.innerText = `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+ 
+            if (discountTime <= 0) {
+                clearInterval(timer);
+                // Сбросить цену
+                priceElement.innerHTML = `100$`; // Оригинальная цена без скидки
+                salePrice.style.display = 'none'; // Скрыть текст SALE
+                originalPrice.style.display = 'none'; // Скрыть оригинальную цену
+                timerDisplay.style.display = 'none'; // Скрыть таймер
+            }
+        }, 1000);
+    }
+ 
+    document.querySelectorAll('.product').forEach(product => {
+        startDiscountTimer(product);
+    });
+</script>
+</body>
+</html>
